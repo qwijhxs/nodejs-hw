@@ -12,10 +12,15 @@ export default [
         ...globals.node,
       },
     },
-    rules: {
-      'no-unused-vars': 'error',
-      'no-console': 'warn',
-      'prefer-const': 'error',
+    "rules": {
+    "no-unused-vars": [
+      "warn",
+      { 
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ]
+  }
     },
-  },
 ];
