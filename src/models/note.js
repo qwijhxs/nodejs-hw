@@ -20,6 +20,11 @@ const noteSchema = new Schema(
       enum: TAGS,
       default: "Todo"
     },
+    userId: {
+      type: Schema.Types.ObjectId,
+      required: true,
+      ref: 'User'
+    }
   },
   {
     timestamps: true,
@@ -28,5 +33,6 @@ const noteSchema = new Schema(
 );
 
 noteSchema.index({ title: 'text', content: 'text' });
+noteSchema.index({ userId: 1 });
 
 export const Note = model('Note', noteSchema);

@@ -1,7 +1,7 @@
-import { HttpError } from "http-errors";
+import createHttpError from 'http-errors';
 
 export function errorHandler(err, req, res, next) {
-  if (err instanceof HttpError) {
+  if (createHttpError.isHttpError(err)) {
     res.status(err.status).json({ "message": err.message || err.name });
     return;
   }

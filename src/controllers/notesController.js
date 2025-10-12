@@ -1,7 +1,6 @@
 import createHttpError from "http-errors";
 import { Note } from "../models/note.js";
 
-// GET all notes
 export async function getAllNotes(req, res, next) {
   try {
     const {
@@ -13,7 +12,7 @@ export async function getAllNotes(req, res, next) {
 
     const skip = (page - 1) * perPage;
 
-    const notesQuery = Note.find();
+    const notesQuery = Note.find({ userId: req.user._id });
 
     if (search) {
       notesQuery.where({
@@ -44,10 +43,13 @@ export async function getAllNotes(req, res, next) {
   }
 }
 
-// GET note by ID
 export async function getNoteById(req, res, next) {
   try {
-    const note = await Note.findById(req.params.noteId);
+    const note = await Note.findOne({
+      _id: req.params.noteId,
+      userId: req.user._id
+    });
+    
     if (!note) {
       throw createHttpError(404, "Note not found");
     }
@@ -57,20 +59,25 @@ export async function getNoteById(req, res, next) {
   }
 }
 
-// POST create new note
 export async function createNote(req, res, next) {
   try {
-    const note = await Note.create(req.body);
+    const note = await Note.create({
+      ...req.body,
+      userId: req.user._id
+    });
     res.status(201).json(note);
   } catch (error) {
     next(error);
   }
 }
 
-// DELETE note
 export async function deleteNote(req, res, next) {
   try {
-    const note = await Note.findByIdAndDelete(req.params.noteId);
+    const note = await Note.findOneAndDelete({
+      _id: req.params.noteId,
+      userId: req.user._id
+    });
+    
     if (!note) {
       throw createHttpError(404, "Note not found");
     }
@@ -80,14 +87,17 @@ export async function deleteNote(req, res, next) {
   }
 }
 
-// PATCH update note
 export async function updateNote(req, res, next) {
   try {
-    const note = await Note.findByIdAndUpdate(
-      req.params.noteId,
+    const note = await Note.findOneAndUpdate(
+      {
+        _id: req.params.noteId,
+        userId: req.user._id
+      },
       req.body,
       { new: true, runValidators: true }
     );
+    
     if (!note) {
       throw createHttpError(404, "Note not found");
     }
