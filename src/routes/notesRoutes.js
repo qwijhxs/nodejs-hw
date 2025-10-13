@@ -10,24 +10,25 @@ import {
 import {
   createNoteSchema,
   updateNoteSchema,
-  noteIdSchema
+  noteIdSchema,
+  getAllNotesSchema
 } from "../validations/notesValidation.js";
 
 const router = Router();
 
 // GET all notes
-router.get("/notes", getAllNotes);
+router.get("/notes", celebrate(getAllNotesSchema), getAllNotes);
 
 // GET note by ID
-router.get("/notes/:noteId", celebrate({ params: noteIdSchema }), getNoteById);
+router.get("/notes/:noteId", celebrate(noteIdSchema), getNoteById);
 
 // POST create new note
-router.post("/notes", celebrate({ body: createNoteSchema }), createNote);
+router.post("/notes", celebrate(createNoteSchema), createNote);
 
 // DELETE note
-router.delete("/notes/:noteId", celebrate({ params: noteIdSchema }), deleteNote);
+router.delete("/notes/:noteId", celebrate(noteIdSchema), deleteNote);
 
 // PATCH update note
-router.patch("/notes/:noteId", celebrate({ params: noteIdSchema, body: updateNoteSchema }), updateNote);
+router.patch("/notes/:noteId", celebrate(updateNoteSchema), updateNote);
 
 export default router;
